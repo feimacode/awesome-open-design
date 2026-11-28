@@ -1,0 +1,12 @@
+{
+  "name": "bookshop-monthly-newsletter",
+  "title": "Bookshop Monthly Dispatch — HTML Email",
+  "description": "An inbox-safe monthly HTML email newsletter with table layout, warm editorial typography, three update sections, a bulletproof button, and a compliant footer.",
+  "od": {
+    "useCase": {
+      "query": {
+        "en": "Create a short monthly HTML email newsletter for a small neighborhood bookshop (Alder & Ink Books, Issue No. 14, November). Warm paper-and-ink editorial look (off-white #f6f3ee outer background, white 600px sheet, dark ink text, terracotta #8b3a2b accent, Georgia serif headings with Helvetica/Arial body). Include a hidden preheader, a masthead row, one short intro paragraph, three hairline-separated update sections (a new arrival, an evening reading event, and a staff shelf pick), one Outlook-safe bulletproof button to browse the list, and a footer with shop address plus {{view_in_browser_url}} and {{unsubscribe_url}} links. Use table-only layout with inline styles so it survives Gmail, Outlook, and Apple Mail."
+      }
+    }
+  }
+}
