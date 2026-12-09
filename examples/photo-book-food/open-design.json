@@ -1,0 +1,24 @@
+{
+  "name": "photo-book-food",
+  "en_name": "Food Photo Book",
+  "description": "A four-spread, offline food photo book with a quiet editorial layout.",
+  "en_description": "Create a short food photo book from supplied images, arranging each image in a four-spread story with an offline flip-through preview.",
+  "category": "photo-book",
+  "tags": [
+    "food",
+    "photo-book",
+    "editorial"
+  ],
+  "od": {
+    "mode": "prototype",
+    "surface": "web",
+    "preview": {
+      "type": "html",
+      "entry": "example.html"
+    },
+    "design_system": {
+      "requires": false
+    },
+    "example_prompt": "Use the photo-book-food starting layout to make a short, offline food photo book from my photos. Tell a visual story across four spreads, preserve the original images' meaning, and include photo credits."
+  }
+}
