@@ -45,7 +45,7 @@ Adapted from upstream open-design's own [design-template contributing guide](htt
 - **Honest placeholders.** Where the agent won't have a real value, the `SKILL.md` body should tell it to write `—` or a clearly-labeled placeholder, not fabricate one.
 - **`example_prompt` actually works.** Paste it into the extension yourself and confirm it produces something close to `example.html` before opening a PR.
 - **Slug is ASCII, kebab-case.** `your-design-slug`, not `YourDesignSlug` or `your_design_slug`.
-- **No large binaries.** Inline SVG or system/Google-fonts only; no un-licensed fonts. Don't add `thumbnail.png` yourself — that's the one exception, a screenshot of `example.html` that CI generates automatically after your PR merges and commits alongside your entry, used for the grid in the root README.
+- **No large binaries.** Inline SVG or system/Google-fonts only; no un-licensed fonts. Two exceptions: a photo book example carries its photos (under 6 MB for the whole folder, each CC0 or public domain and credited in its `NOTICES.md`), and `thumbnail.png`, which you don't add yourself: a screenshot of `example.html` that CI generates automatically after your PR merges and commits alongside your entry, used for the grid in the root README.
 - **One design per PR.** Keeps review small and lets us tag releases incrementally.
 
 ## Forking an existing design
