@@ -152,15 +152,19 @@ Each tagged release of this repo is a snapshot the extension can fetch at runtim
 <sub><a href="examples/photo-book-food">Food Photo Book</a></sub>
 </td>
 <td align="center" width="33%">
+<a href="examples/photo-book-travel"><img src="examples/photo-book-travel/thumbnail.png" width="280" alt="Cinque Terre — a travel photo book"></a><br />
+<sub><a href="examples/photo-book-travel">Cinque Terre — a travel photo book</a></sub>
+</td>
+<td align="center" width="33%">
 <a href="examples/quote-carousel-card"><img src="examples/quote-carousel-card/thumbnail.png" width="280" alt="Quote Carousel Card"></a><br />
 <sub><a href="examples/quote-carousel-card">Quote Carousel Card</a></sub>
 </td>
+</tr>
+<tr>
 <td align="center" width="33%">
 <a href="examples/recipe-carousel"><img src="examples/recipe-carousel/thumbnail.png" width="280" alt="Recipe Carousel — Three Square Cards"></a><br />
 <sub><a href="examples/recipe-carousel">Recipe Carousel — Three Square Cards</a></sub>
 </td>
-</tr>
-<tr>
 <td align="center" width="33%">
 <a href="examples/seed-swap-flyer"><img src="examples/seed-swap-flyer/thumbnail.png" width="280" alt="Seed Swap — Community Flyer (A5)"></a><br />
 <sub><a href="examples/seed-swap-flyer">Seed Swap — Community Flyer (A5)</a></sub>
@@ -169,12 +173,12 @@ Each tagged release of this repo is a snapshot the extension can fetch at runtim
 <a href="examples/stockpulse-mobile-trading-app"><img src="examples/stockpulse-mobile-trading-app/thumbnail.png" width="280" alt="StockPulse — Mobile Trading App"></a><br />
 <sub><a href="examples/stockpulse-mobile-trading-app">StockPulse — Mobile Trading App</a></sub>
 </td>
+</tr>
+<tr>
 <td align="center" width="33%">
 <a href="examples/two-column-mono-resume"><img src="examples/two-column-mono-resume/thumbnail.png" width="280" alt="Two-Column Monochrome Resume"></a><br />
 <sub><a href="examples/two-column-mono-resume">Two-Column Monochrome Resume</a></sub>
 </td>
-</tr>
-<tr>
 <td align="center" width="33%">
 <a href="examples/warm-birthday-card"><img src="examples/warm-birthday-card/thumbnail.png" width="280" alt="Warm Birthday Card"></a><br />
 <sub><a href="examples/warm-birthday-card">Warm Birthday Card</a></sub>
@@ -183,17 +187,16 @@ Each tagged release of this repo is a snapshot the extension can fetch at runtim
 <a href="examples/warm-minimal-card"><img src="examples/warm-minimal-card/thumbnail.png" width="280" alt="Warm Minimal Business Card"></a><br />
 <sub><a href="examples/warm-minimal-card">Warm Minimal Business Card</a></sub>
 </td>
+</tr>
+<tr>
 <td align="center" width="33%">
 <a href="examples/west-lake-travel-cards"><img src="examples/west-lake-travel-cards/thumbnail.png" width="280" alt="West Lake Travel Guide — Xiaohongshu Cards"></a><br />
 <sub><a href="examples/west-lake-travel-cards">West Lake Travel Guide — Xiaohongshu Cards</a></sub>
 </td>
-</tr>
-<tr>
 <td align="center" width="33%">
 <a href="examples/workshop-meetup-flyer"><img src="examples/workshop-meetup-flyer/thumbnail.png" width="280" alt="Workshop / Meetup Flyer"></a><br />
 <sub><a href="examples/workshop-meetup-flyer">Workshop / Meetup Flyer</a></sub>
 </td>
-<td></td>
 <td></td>
 </tr>
 </table>
