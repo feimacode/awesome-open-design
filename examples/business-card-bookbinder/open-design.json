@@ -1,0 +1,12 @@
+{
+  "name": "business-card-bookbinder",
+  "title": "Business Card — Bookbinder (front and back)",
+  "description": "A two-sided 85 × 55 mm business card with 3 mm bleed: cream front, deep-green back, and a sewn-spine band that runs off the edge.",
+  "od": {
+    "useCase": {
+      "query": {
+        "en": "Design a two-sided business card, 85 × 55 mm (format business-card) with 3 mm bleed, for Marta Lindqvist, a bookbinder who makes hand-bound journals and does rebinding and conservation repair. Front: cream paper, small uppercase kicker 'Bookbinding & repair', her name in a serif at about 20 pt, a one-line description, and example.com/marta at the bottom. A deep-green vertical band on the right edge runs off into the bleed and carries five rows of sewing stitches in cream. Back: deep green, a terracotta band on the left edge with the same stitches, a small circled 'ML' monogram, and four labelled contact lines (email marta@example.com, phone +1 555 0100, studio 14 Quarry Lane, Example City, web example.com/marta). No gradients, no emoji, no photos. Export as a print-ready PDF with bleed."
+      }
+    }
+  }
+}
