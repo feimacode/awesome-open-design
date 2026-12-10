@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3efe4">
+    <title>A Table of Color - Food Photo Book</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f3efe4;
+        --page: #fffdf7;
+        --ink: #26271f;
+        --muted: #77766a;
+        --olive: #4a5637;
+        --rule: #d7d1c2;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 28px 0 34px;
+      }
+
+      .masthead,
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .masthead {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--rule);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .intro {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 30px 0 22px;
+      }
+
+      .kicker,
+      .spread-label {
+        margin: 0 0 10px;
+        color: var(--olive);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        font-family: ui-serif, Georgia, "Times New Roman", serif;
+        font-weight: 500;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(36px, 5vw, 58px);
+        letter-spacing: -0.045em;
+        line-height: 0.98;
+      }
+
+      .intro-note {
+        max-width: 245px;
+        margin: 0 0 3px;
+        color: var(--muted);
+        font-family: ui-serif, Georgia, "Times New Roman", serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .book {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #d5cdbb;
+        background: var(--page);
+        box-shadow: 0 22px 54px rgb(46 39 25 / 12%), 0 3px 8px rgb(46 39 25 / 6%);
+      }
+
+      .book::after {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 1px;
+        background: #d8d1c1;
+        opacity: 0.65;
+        content: "";
+        pointer-events: none;
+      }
+
+      .spread {
+        min-height: 560px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        animation: settle 420ms ease both;
+      }
+
+      .spread[hidden] {
+        display: none;
+      }
+
+      .page {
+        min-width: 0;
+        min-height: 560px;
+        padding: clamp(22px, 4vw, 54px);
+      }
+
+      .photo-page {
+        display: grid;
+        place-items: center;
+        padding: 28px;
+        background: #eee8d9;
+      }
+
+      .photo-page img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-height: 500px;
+        object-fit: contain;
+      }
+
+      .copy-page {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: var(--page);
+      }
+
+      .spread-label {
+        margin-bottom: 18px;
+      }
+
+      h2 {
+        max-width: 400px;
+        margin: 0 0 18px;
+        font-size: clamp(30px, 4vw, 48px);
+        letter-spacing: -0.04em;
+        line-height: 1.02;
+      }
+
+      .copy-page p {
+        max-width: 330px;
+        margin: 0;
+        color: #57574d;
+        font-family: ui-serif, Georgia, "Times New Roman", serif;
+        font-size: clamp(16px, 1.8vw, 19px);
+        line-height: 1.65;
+      }
+
+      .copy-page .detail {
+        margin-top: 26px;
+        padding-top: 14px;
+        border-top: 1px solid var(--rule);
+        color: var(--muted);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .controls {
+        gap: 16px;
+        padding-top: 18px;
+      }
+
+      .position {
+        color: var(--muted);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 8px;
+      }
+
+      .button-group button {
+        min-width: 112px;
+        padding: 11px 16px;
+        border: 1px solid var(--olive);
+        border-radius: 0;
+        background: transparent;
+        color: var(--olive);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 650;
+        transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+      }
+
+      .button-group button:hover:not(:disabled),
+      .button-group button:focus-visible {
+        background: var(--olive);
+        color: white;
+      }
+
+      .button-group button:focus-visible {
+        outline: 3px solid #b2a46f;
+        outline-offset: 3px;
+      }
+
+      .button-group button:disabled {
+        cursor: default;
+        opacity: 0.42;
+      }
+
+      .footer-note {
+        margin: 22px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .is-turning {
+        animation: turn 320ms ease both;
+      }
+
+      @keyframes settle {
+        from { opacity: 0.55; }
+        to { opacity: 1; }
+      }
+
+      @keyframes turn {
+        0% { opacity: 0.45; transform: perspective(1200px) rotateY(-2deg); }
+        100% { opacity: 1; transform: perspective(1200px) rotateY(0); }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          width: min(100% - 28px, 560px);
+          padding-top: 18px;
+        }
+
+        .intro {
+          align-items: start;
+          flex-direction: column;
+          gap: 12px;
+          padding: 24px 0 18px;
+        }
+
+        .intro-note {
+          max-width: 360px;
+        }
+
+        .book::after {
+          display: none;
+        }
+
+        .spread {
+          grid-template-columns: 1fr;
+        }
+
+        .page {
+          min-height: 0;
+        }
+
+        .photo-page {
+          min-height: 300px;
+          padding: 18px;
+        }
+
+        .photo-page img {
+          max-height: 360px;
+        }
+
+        .copy-page {
+          min-height: 300px;
+          padding: 32px;
+        }
+
+        .spread:nth-of-type(even) .photo-page {
+          order: 2;
+        }
+
+        .spread:nth-of-type(even) .copy-page {
+          order: 1;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .masthead {
+          font-size: 9px;
+        }
+
+        .controls {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .button-group {
+          width: 100%;
+        }
+
+        .button-group button {
+          flex: 1;
+          min-width: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <span>Field notes / food</span>
+        <span>Photo book study</span>
+      </header>
+
+      <section class="intro" aria-labelledby="book-title">
+        <div>
+          <p class="kicker">Food in four frames</p>
+          <h1 id="book-title">A Table of Color</h1>
+        </div>
+        <p class="intro-note">Vegetables, a fruit display, dishes on a wooden table, and syrup-glazed sweets.</p>
+      </section>
+
+      <section class="book" aria-label="Photo book spreads">
+        <article class="spread" id="spread-1" aria-labelledby="title-1">
+          <div class="page photo-page">
+            <img src="photos/photo4.jpg" alt="Cabbage, cauliflower, tomatoes, carrots and long green vegetables arranged on a dark platter">
+          </div>
+          <div class="page copy-page">
+            <p class="spread-label">01 / Vegetables</p>
+            <h2 id="title-1">A vegetable still life</h2>
+            <p>Cabbage, cauliflower, tomatoes and carrots fill a dark platter beside long green vegetables.</p>
+            <p class="detail">Vegetables on a dark platter</p>
+          </div>
+        </article>
+
+        <article class="spread" id="spread-2" aria-labelledby="title-2" hidden>
+          <div class="page copy-page">
+            <p class="spread-label">02 / Fruit</p>
+            <h2 id="title-2">Limes and grapes</h2>
+            <p>Limes and green grapes fill the foreground, with red fruit in the display behind them.</p>
+            <p class="detail">Limes / grapes / red fruit</p>
+          </div>
+          <div class="page photo-page">
+            <img src="photos/photo2.jpg" alt="Limes, grapes and red fruit in a colorful display">
+          </div>
+        </article>
+
+        <article class="spread" id="spread-3" aria-labelledby="title-3" hidden>
+          <div class="page photo-page">
+            <img src="photos/photo3.jpg" alt="A wooden table with rice, greens, lemon slices and golden-brown pieces on serving plates">
+          </div>
+          <div class="page copy-page">
+            <p class="spread-label">03 / Dishes</p>
+            <h2 id="title-3">A table of dishes</h2>
+            <p>A bowl of rice sits beside greens, lemon slices and several golden-brown pieces on serving plates.</p>
+            <p class="detail">Rice / greens / lemon</p>
+          </div>
+        </article>
+
+        <article class="spread" id="spread-4" aria-labelledby="title-4" hidden>
+          <div class="page copy-page">
+            <p class="spread-label">04 / Sweets</p>
+            <h2 id="title-4">Syrup-glazed spirals</h2>
+            <p>Syrup-glazed spiral sweets sit in a pale creamy sauce, with chopped pistachio on top.</p>
+            <p class="detail">Glazed sweets / pale sauce / pistachio</p>
+          </div>
+          <div class="page photo-page">
+            <img src="photos/photo1.jpg" alt="Syrup-glazed spiral sweets with pistachio in a terracotta dish">
+          </div>
+        </article>
+      </section>
+
+      <nav class="controls" aria-label="Spread navigation">
+        <span class="position" id="position" aria-live="polite">Spread 01 / 04</span>
+        <div class="button-group">
+          <button type="button" id="previous" aria-label="Show previous spread">Previous</button>
+          <button type="button" id="next" aria-label="Show next spread">Next</button>
+        </div>
+      </nav>
+      <p class="footer-note">Use the buttons or your left and right arrow keys to turn through the book.</p>
+    </main>
+
+    <script>
+      (() => {
+        const spreads = Array.from(document.querySelectorAll(".spread"));
+        const position = document.getElementById("position");
+        const previous = document.getElementById("previous");
+        const next = document.getElementById("next");
+        let current = 0;
+
+        function showSpread(index) {
+          current = Math.max(0, Math.min(index, spreads.length - 1));
+          spreads.forEach((spread, spreadIndex) => {
+            const active = spreadIndex === current;
+            spread.hidden = !active;
+            spread.setAttribute("aria-hidden", String(!active));
+            if (active) {
+              spread.classList.remove("is-turning");
+              void spread.offsetWidth;
+              spread.classList.add("is-turning");
+            }
+          });
+          position.textContent = `Spread ${String(current + 1).padStart(2, "0")} / ${String(spreads.length).padStart(2, "0")}`;
+          previous.disabled = current === 0;
+          next.disabled = current === spreads.length - 1;
+        }
+
+        previous.addEventListener("click", () => showSpread(current - 1));
+        next.addEventListener("click", () => showSpread(current + 1));
+        document.addEventListener("keydown", (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          if (event.key === "ArrowLeft") showSpread(current - 1);
+          if (event.key === "ArrowRight") showSpread(current + 1);
+        });
+        showSpread(0);
+      })();
+    </script>
+  </body>
+</html>
