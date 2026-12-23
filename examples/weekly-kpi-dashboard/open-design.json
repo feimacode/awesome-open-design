@@ -1,0 +1,9 @@
+{
+  "od": {
+    "useCase": {
+      "query": {
+        "en": "Build a one-page weekly KPI dashboard for Brindle Quay Studio from assets/weekly-kpis.csv. Label the page Sample data. Show revenue, orders, on-time delivery and returns for the latest week against the week before, plus a revenue trend and an orders chart. Keep it to one screen, with no gradients or emoji."
+      }
+    }
+  }
+}
