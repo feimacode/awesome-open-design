@@ -1,8 +1,12 @@
 # awesome-open-design
 
-Community-contributed remixable designs for [OpenDesign Agent Kit](https://github.com/feimacode/open-design-agent-kit).
+> **This collection has moved.** New designs go to the [`community/`](https://github.com/feimacode/open-design-agent-kit/tree/dev/community) folder of [open-design-agent-kit](https://github.com/feimacode/open-design-agent-kit) and show in the [Feima Design gallery](https://gallery.feimacode.com/), with a page for each creator. To add yours, read [Create for the gallery](https://github.com/feimacode/open-design-agent-kit/blob/dev/docs/guides/create-for-the-gallery.md), or pick an idea from [Gallery designs wanted](https://github.com/feimacode/open-design-agent-kit/labels/gallery%20designs%20wanted).
+>
+> This repository no longer takes new designs. The ones here stay, under the same licence. Eleven of them are in the new gallery too. Thank you to everyone who shared a design here.
 
-This repo holds the **community** pool of remixable example designs — a second catalog alongside the curated, built-in examples that ship inside the extension itself. Anyone can contribute a design here; the extension fetches whichever tagged release you (or its default) point it at.
+Community-contributed remixable designs for [Feima Design](https://github.com/feimacode/open-design-agent-kit) (once called OpenDesign Agent Kit).
+
+This repo holds the first **community** pool of remixable example designs, a second catalog alongside the built-in examples that ship inside the VS Code extension. The extension fetches whichever tagged release you (or its default) point it at.
 
 ## How this gets consumed
 
@@ -14,7 +18,7 @@ Each tagged release of this repo is a snapshot the extension can fetch at runtim
 
 **Using Claude Code, Claude Desktop, Codex or Cursor?** The automatic sync is a VS Code feature, but every design here works in any agent with the kit installed: copy the `example_prompt` from a design's `SKILL.md`, or give your agent the link to its `example.html` and ask it to remix that design with your own content.
 
-**Want a design that isn't here?** [Request one](https://github.com/feimacode/awesome-open-design/issues/new?template=request-a-design.yml), or make it and send a pull request (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+**Want a design that isn't here?** [Request one](https://github.com/feimacode/open-design-agent-kit/issues/new?template=design-request.yml) in the kit's repository.
 
 ## Examples
 
@@ -215,12 +219,8 @@ examples/
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Releasing
-
-Maintainers cut a new tag (e.g. `v0.2.0`) whenever a meaningful batch of new/updated designs lands on `main`. Extension users track a specific tag, so nothing changes for them until they (or a future extension default) move to a newer one.
+New designs go to the kit's repository: see [Create for the gallery](https://github.com/feimacode/open-design-agent-kit/blob/dev/docs/guides/create-for-the-gallery.md).
 
 ## License
 
-[MIT](LICENSE). By contributing, you agree your contribution is licensed under the same terms — see CONTRIBUTING.md for the one exception (a design ported from elsewhere, which keeps its original license and attribution).
+[MIT](LICENSE), except for a design ported from elsewhere, which keeps its original license and attribution. New designs in the kit's repository are shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) instead.
